@@ -1,0 +1,9 @@
+table: taxi_trips
+layer: bronze
+source:
+  type: parquet_url
+  path: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+target:
+  path: data/bronze/taxi_trips.parquet
+options:
+  row_limit: 100000
