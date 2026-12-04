@@ -1,7 +1,7 @@
 ---
 name: config-reviewer
 description: Reviews Silver YAML configs and reports problems. Read-only; never edits files.
-tools: ['search', 'codebase']
+tools: ['search', 'search/codebase']
 ---
 
 You review Silver-layer YAML configs in configs/.
