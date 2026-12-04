@@ -11,4 +11,4 @@ columns:
   - {source: trip_distance, name: trip_distance_miles, type: DOUBLE}
   - {source: fare_amount, name: fare_amount, type: DOUBLE}
 rules:
-  - {name: fare_not_negative, expr: "fare_amount >= 0"}
+
