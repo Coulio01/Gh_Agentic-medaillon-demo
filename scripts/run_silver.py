@@ -1,4 +1,8 @@
 import sys, pathlib, yaml, duckdb
+import time
+from audit import log_run
+
+started = time.time()
 
 cfg = yaml.safe_load(pathlib.Path(sys.argv[1]).read_text())
 src = pathlib.Path(cfg["source"]["path"]).as_posix()
@@ -19,3 +23,5 @@ con.execute(f"COPY (SELECT * FROM typed WHERE NOT {ok}) TO '{reject.as_posix()}'
 good = con.execute(f"SELECT count(*) FROM read_parquet('{target.as_posix()}')").fetchone()[0]
 bad = con.execute(f"SELECT count(*) FROM read_parquet('{reject.as_posix()}')").fetchone()[0]
 print(good, "rows to silver,", bad, "rejected")
+
+log_run(sys.argv[1], "silver", good + bad, good, bad, started)

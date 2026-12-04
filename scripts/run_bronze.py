@@ -1,4 +1,8 @@
 import sys, pathlib, urllib.request, yaml, duckdb
+import time
+from audit import log_run
+
+started = time.time()
 
 cfg = yaml.safe_load(pathlib.Path(sys.argv[1]).read_text())
 target = pathlib.Path(cfg["target"]["path"])
@@ -18,3 +22,4 @@ con.execute(f"""
 """)
 n = con.execute(f"SELECT count(*) FROM read_parquet('{target.as_posix()}')").fetchone()[0]
 print(n, "rows written to", target)
+log_run(sys.argv[1], "bronze", n, n, 0, started)
