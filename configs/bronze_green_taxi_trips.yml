@@ -1,9 +1,0 @@
-table: green_taxi_trips
-layer: bronze
-source:
-  type: parquet_url
-  path: https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-01.parquet
-target:
-  path: data/bronze/green_taxi_trips.parquet
-options:
-  row_limit: 100000
