@@ -1,7 +1,12 @@
 ---
 name: config-generator
 description: Generates Silver YAML configs for new tables. Edits only files in configs/.
-tools: ['search', 'editFiles']
+tools: ['search', 'edit/editFiles']
+handoffs:
+  - label: Review this config
+    agent: config-reviewer
+    prompt: Review the Silver config that was just created.
+    send: false
 ---
 
 You write Silver-layer YAML configs for this repo.
