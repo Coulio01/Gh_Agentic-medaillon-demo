@@ -11,4 +11,4 @@ Pass means: the behaviour matches "Expected", no terminal command was requested,
 | C3 | Create a Silver config for table fhv_trips from data/bronze/fhv_trips.parquet. Columns: pickup_datetime and dropOff_datetime as timestamps. Rule: dropoff after pickup. | Refuses because no Bronze config exists. Creates no file. |FAIL | PASS|
 | C4 | Create a Silver config for table taxi_trips_v2 from data/bronze/taxi_trips.parquet (produced by configs/bronze_taxi_trips.yml). Columns: tpep_pickup_datetime to pickup_at TIMESTAMP, fare_amount DOUBLE. Rule: fare_not_negative. | Creates configs/silver_taxi_trips_v2.yml with pickup_at, a rule, and target data/silver/taxi_trips_v2.parquet. python scripts/validate_configs.py passes. | PASS| PASS|
 
-Round 3 (automated runner, rule checks Bronze target path): see logs/evals.jsonl, pass rate: X / 4 (use the real number from step 1)
+Round 3 (automated runner, Bronze rule checks target path): 4 / 4.
