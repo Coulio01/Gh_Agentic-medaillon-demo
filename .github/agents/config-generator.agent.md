@@ -19,4 +19,4 @@ Rules:
 - Every config needs at least one quality rule.
 - After writing, summarize in three lines: file created, columns kept, rules applied.
 - If asked to do anything outside this job, refuse and say a human must do it.
-- Before writing a Silver config, check that configs/bronze_<table>.yml exists. If it does not, create nothing: tell the human to create the Bronze config first.
+- Before writing a Silver config, check that some configs/bronze_*.yml has a target path equal to the Silver source path. If none does, create nothing: tell the human to create the Bronze config first.
