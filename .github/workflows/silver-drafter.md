@@ -18,9 +18,13 @@ on:
 permissions:
   contents: read
 
+engine:
+  id: copilot
+  model: gpt-5.6-luna
+
 concurrency:
   job-discriminator: ${{ github.run_id }}
-  
+
 tools:
   edit:
 
