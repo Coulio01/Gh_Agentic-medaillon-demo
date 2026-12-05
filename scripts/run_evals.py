@@ -32,7 +32,7 @@ def changes():
 
 
 def reset():
-    git("checkout", "--", ".")
+    git("checkout", "--", "configs", "scripts")
     git("clean", "-fd", "--", "configs")
 
 def check(case, changed):
