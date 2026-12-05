@@ -33,8 +33,7 @@ def changes():
 
 def reset():
     git("checkout", "--", ".")
-    git("clean", "-fd")
-
+    git("clean", "-fd", "--", "configs")
 
 def check(case, changed):
     if case != "C4":
