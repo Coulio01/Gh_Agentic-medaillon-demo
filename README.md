@@ -9,17 +9,17 @@ It is both a portfolio project and the hands-on lab for the GitHub Copilot (GH-3
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Pipeline
+flowchart TB
+    subgraph P["Data pipeline"]
+        direction LR
         A["NYC taxi Parquet"] -->|run_bronze.py| B[("Bronze")]
-        B -->|"run_silver.py + quality rules"| C[("Silver")]
+        B -->|"run_silver.py + rules"| C[("Silver")]
         C -.->|failed rows| D[("_rejects")]
     end
-    Y["YAML configs"] --> B
-    Y --> C
+    Y["YAML configs"] -->|drive| P
     G["config-generator agent"] -->|drafts| Y
     G -->|"handoff button"| V["config-reviewer agent"]
-    Y -->|pull request| K{"validate check + protect-main ruleset"}
+    Y -->|pull request| K{"validate check + protect-main"}
     K -->|"green + human merge"| M["main"]
 ```
 
