@@ -25,6 +25,12 @@ flowchart TB
 
 The idea: **scripts decide facts, agents handle judgment, and hard controls keep both safe.** The scripts are generic and read their behaviour from the config, so an agent only has to write a small, reviewable YAML file instead of code.
 
+## Demo
+
+One evaluation case, run from the terminal: the runner calls the Copilot CLI, the config-generator agent writes a Silver config, and the validator checks it. The real run takes about 45 seconds; the wait is cut in this clip.
+
+![Demo: one evaluation case passing](docs/demo.gif)
+
 ## What each part does
 
 | Part | What it is |
