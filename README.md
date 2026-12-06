@@ -14,7 +14,7 @@ flowchart LR
         A["NYC taxi Parquet"] -->|run_bronze.py| B[("Bronze")]
         B -->|"run_silver.py + quality rules"| C[("Silver")]
         C -.->|failed rows| D[("_rejects")]
-    end![alt text](image.png)
+    end
     Y["YAML configs"] --> B
     Y --> C
     G["config-generator agent"] -->|drafts| Y
