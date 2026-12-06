@@ -18,7 +18,7 @@ flowchart LR
     Y["YAML configs"] --> B
     Y --> C
     G["config-generator agent"] -->|drafts| Y
-    G -->|"handoff button"| V["config-reviewer agent"]![alt text](image-1.png)
+    G -->|"handoff button"| V["config-reviewer agent"]
     Y -->|pull request| K{"validate check + protect-main ruleset"}
     K -->|"green + human merge"| M["main"]
 ```
@@ -83,7 +83,7 @@ Results on the sample data: 100,000 Bronze rows, 96,791 kept in Silver, 3,209 re
 
 ![The 502 from the engine](docs/screenshots/17-engine-502.png)
 
-## Run it locally![alt text](image.png)
+## Run it locally
 ```
 python -m venv .venv
 .venv\Scripts\activate
